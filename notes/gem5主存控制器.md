@@ -101,7 +101,7 @@ flowchart TD
     C -->|可以收| D[addToReadQueue]
     D --> D1{每个 burst 是否都被<br/>writeQueue 覆盖?}
     D1 -->|全部覆盖| D2[accessAndRespond<br/>frontendLatency 后返回]
-    D1 -->|否则| E[decodePacket 成 MemPacket<br/>push 到 readQueue[qos]]
+    D1 -->|否则| E["decodePacket 成 MemPacket<br/>push 到 readQueue[qos]"]
     E --> F[调度 nextReqEvent]
     F --> G[processNextReqEvent]
     G --> H[按方向选 readQueue/writeQueue<br/>chooseNext / FR-FCFS]
@@ -115,7 +115,7 @@ flowchart TD
     M -->|可以收| N[addToWriteQueue]
     N --> N1{同一 burst 地址<br/>已在 writeQueue?}
     N1 -->|是| N2[合并，不新增MemPacket]
-    N1 -->|否| N3[decodePacket<br/>push 到 writeQueue[qos]]
+    N1 -->|否| N3["decodePacket<br/>push 到 writeQueue[qos]"]
     N2 --> O[accessAndRespond<br/>数据写入 AbstractMemory<br/>frontendLatency 后返回]
     N2 --> F
     N3 --> O
